@@ -1,0 +1,471 @@
+/* ==========================================================================
+   search-page.css — สไตล์เฉพาะหน้า equipment.php
+   (ช่องค้นหารายการอุปกรณ์สำรองจาก PHP Array — ไม่ใช้ฐานข้อมูล)
+
+   หมายเหตุ:
+   - ไฟล์นี้ "เพิ่มใหม่" ไม่แก้ไข css/main.css, components.css, responsive.css
+   - ใช้ตัวแปรสี (CSS Variables) จาก main.css เพื่อคงธีม Blue Gradient เดิม
+   - เขียนแบบ Mobile-First: ค่าเริ่มต้น = มือถือ, ขยายผลที่ @media (min-width: 768px)
+   ========================================================================== */
+
+/* ---------- 1. ลิงก์ย้อนกลับในหัวสีน้ำเงิน (ใช้ <a> แทน <button>) ---------- */
+a.btn-saas-back-glass {
+  text-decoration: none;
+}
+
+/* ---------- 2. กล่องค้นหา ---------- */
+.search-hero-saas .search-help-text {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.search-input-field.has-clear input {
+  padding-right: 46px;
+}
+
+/* ซ่อนปุ่มกากบาทเริ่มต้นของเบราว์เซอร์ เพื่อใช้ปุ่มของเราเอง */
+.search-input-field input[type="search"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-input-field input[type="search"]::-webkit-search-cancel-button,
+.search-input-field input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  display: none;
+}
+
+.search-clear {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #E2E8F0;
+  color: #475569;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transform: translateY(-50%);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.search-clear:hover {
+  background: var(--error-bg);
+  color: var(--error-dark);
+}
+
+/* ---------- 3. ไฮไลต์คำที่ค้นเจอ ---------- */
+.search-hit {
+  padding: 0 2px;
+  color: #713F12;
+  background: #FEF08A;
+  border-radius: 4px;
+  font-weight: 800;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ---------- 4. ตัวกรองสถานะ ---------- */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 4px;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-decoration: none;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-xs);
+  transition: all var(--transition-fast);
+}
+
+.filter-pill:hover {
+  color: var(--primary);
+  background: var(--light-blue);
+  border-color: var(--primary);
+}
+
+.filter-pill.active {
+  color: #FFFFFF;
+  background: var(--gradient-cta);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.filter-pill .count {
+  padding: 0 6px;
+  font-size: 0.7rem;
+  background: rgba(15, 23, 42, 0.08);
+  border-radius: var(--radius-pill);
+}
+
+.filter-pill.active .count {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ---------- 5. แถบสรุปผลการค้นหา ---------- */
+.result-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 2px 10px;
+}
+
+.result-bar-text {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.result-bar-text strong {
+  color: var(--primary);
+  font-size: 0.95rem;
+}
+
+.result-bar-text .query-text {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.query-time {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  background: #F1F5F9;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+/* ---------- 6. การ์ดรายการอุปกรณ์ ---------- */
+.inventory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inventory-card {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.inventory-card:hover {
+  border-color: #BFDBFE;
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.inventory-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+  border: 1px solid #BFDBFE;
+  border-radius: 14px;
+}
+
+.inventory-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.inventory-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.inventory-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.inventory-code {
+  padding: 1px 7px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #1D4ED8;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  border-radius: 6px;
+}
+
+.inventory-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.inventory-note {
+  margin-top: 2px;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.deposit-text {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* ---------- 7. ป้ายสถานะ ---------- */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.status-pill .dot {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.status-pill.ok {
+  color: var(--success-dark);
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.status-pill.busy {
+  color: var(--warning-dark);
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+}
+
+.status-pill.fix {
+  color: var(--error-dark);
+  background: var(--error-bg);
+  border-color: var(--error-border);
+}
+
+/* ---------- 8. สถานะไม่พบข้อมูล ---------- */
+.empty-result {
+  padding: 34px 20px;
+  text-align: center;
+  background: var(--white);
+  border: 1px dashed var(--border-hover);
+  border-radius: var(--radius-card);
+}
+
+.empty-result .emoji {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 2.2rem;
+}
+
+.empty-result h3 {
+  margin-bottom: 6px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.empty-result p {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.suggestion-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* ---------- 9. การ์ดอธิบายหลักการทำงาน ---------- */
+.search-note-card {
+  margin-top: 18px;
+}
+
+.search-note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.search-note-list li::marker {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.code-block {
+  margin-top: 10px;
+  padding: 12px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: #E2E8F0;
+  background: #0B1329;
+  border-radius: var(--radius-md);
+}
+
+.search-note-card details summary {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+/* ---------- 10. การ์ดทางเข้าหน้านี้ (ใช้ใน index.php) ---------- */
+.php-search-entry {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 18px;
+  padding: 14px 16px;
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(135deg, #EFF6FF 0%, #ECFEFF 100%);
+  border: 1px solid #BFDBFE;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.php-search-entry:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.php-search-entry-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  color: #FFFFFF;
+  background: var(--gradient-cta);
+  border-radius: 12px;
+  box-shadow: var(--glow-primary);
+}
+
+.php-search-entry-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.php-search-entry-text strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.php-search-entry-text small {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.php-search-entry-chevron {
+  flex: none;
+  color: var(--primary);
+}
+
+/* ---------- 11. Responsive (Desktop Dashboard) ---------- */
+@media (min-width: 768px) {
+  .search-hero-saas .search-help-text {
+    font-size: 0.82rem;
+  }
+
+  .inventory-card {
+    padding: 16px 18px;
+  }
+
+  .inventory-title {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inventory-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .search-action-grid {
+    grid-template-columns: 180px 1fr;
+  }
+}
+
+/* ---------- 12. สื่อสิ่งพิมพ์ (ปริ้นรายการอุปกรณ์) ---------- */
+@media print {
+  .filter-row,
+  .quick-chips-saas,
+  .search-action-grid,
+  .search-clear,
+  .php-search-entry {
+    display: none !important;
+  }
+
+  .inventory-card {
+    box-shadow: none;
+    border: 1px solid #CBD5E1;
+    break-inside: avoid;
+  }
+}

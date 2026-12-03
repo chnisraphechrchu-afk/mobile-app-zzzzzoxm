@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta
+      name="description"
+      content="ระบบติดตามงานซ่อมคอมพิวเตอร์ — ตรวจสอบสถานะด้วย Tracking ID หรือเบอร์โทรศัพท์ และขอยืมอุปกรณ์สำรองระหว่างซ่อม"
+    />
+    <title>ติดตามสถานะงานซ่อม | Repair Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body data-page="home">
+    <div class="app">
+      <p class="proto-bar">
+        โหมดต้นแบบ · ข้อมูลจำลองทั้งหมด ยังไม่เชื่อมต่อฐานข้อมูล
+      </p>
+
+      <!-- ===== Header ===== -->
+      <header class="app-header">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">RT</span>
+          <span class="brand-text">
+            <strong>REPAIR TRACKER</strong>
+            <small>ระบบติดตามงานซ่อมคอมพิวเตอร์</small>
+          </span>
+        </a>
+        <button class="line-btn" type="button" data-help>
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 11.5c0 3.9-4 7-9 7-1 0-2-.1-2.9-.35L4 20l1.2-3.3C3.8 15.3 3 13.5 3 11.5 3 7.6 7 4.5 12 4.5s9 3.1 9 7Z" />
+          </svg>
+          LINE
+        </button>
+      </header>
+
+      <main class="page">
+        <!-- ===== Hero ===== -->
+        <section class="hero">
+          <p class="eyebrow">สำหรับลูกค้า</p>
+          <h1>ติดตามสถานะงานซ่อม</h1>
+          <p class="muted">
+            กรอก Tracking ID หรือเบอร์โทรศัพท์ที่ให้ไว้ตอนส่งเครื่อง
+            เพื่อดูความคืบหน้าได้ทันที
+          </p>
+        </section>
+
+        <!-- ===== ช่องค้นหา ===== -->
+        <form class="card search-card" id="track-form" novalidate>
+          <label class="field-label" for="track-input">
+            Tracking ID หรือเบอร์โทรศัพท์
+          </label>
+          <div class="input-wrap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.6-3.6" />
+            </svg>
+            <input
+              class="input"
+              id="track-input"
+              name="q"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              placeholder="REP-2026-0891"
+              aria-describedby="track-hint track-error"
+            />
+          </div>
+          <p class="hint" id="track-hint" style="margin-top: 6px">
+            ตัวอย่าง: REP-2026-0891 หรือ 0812345678
+          </p>
+
+          <div class="btn-row">
+            <button class="btn btn-ghost" type="button" id="scan-btn">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM20 14v3M14 20h3M20 20h.01" />
+              </svg>
+              สแกน QR Code
+            </button>
+            <button class="btn btn-primary" type="submit">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.6-3.6" />
+              </svg>
+              ค้นหา
+            </button>
+          </div>
+
+          <p class="field-error" id="track-error" role="alert" style="margin-top: 10px"></p>
+        </form>
+
+        <!-- ===== ผลการค้นหา (สร้างด้วย JavaScript) ===== -->
+        <section id="result-root" aria-live="polite"></section>
+
+        <!-- ===== สิทธิ์ยืมอุปกรณ์สำรอง ===== -->
+        <section class="card loan-cta">
+          <span class="badge badge--accent">สิทธิ์พิเศษ</span>
+          <h2 class="section-title" style="margin-top: 10px">
+            คุณได้รับสิทธิ์ยืมอุปกรณ์สำรอง
+          </h2>
+          <p class="muted" style="margin: 6px 0 14px">
+            งานซ่อมใช้เวลามากกว่า 3 วัน — ยืม “อะแดปเตอร์ USB-C 96W”
+            ระหว่างรอเครื่องได้ โดยไม่เสียค่าบริการ
+          </p>
+          <a class="btn btn-primary btn-block" href="devices.html">
+            ดูอุปกรณ์ที่ให้ยืม
+          </a>
+        </section>
+
+        <!-- ===== ค้นหาล่าสุด ===== -->
+        <section id="recent-root"></section>
+
+        <!-- ===== ข้อมูลประกอบ ===== -->
+        <section class="card card--flat">
+          <h2 class="section-title" style="margin-bottom: 10px">
+            หลังบ้านทำอะไรกับงานซ่อมของฉัน
+          </h2>
+          <ol class="rule-list">
+            <li>รับเครื่องและบันทึกสภาพก่อนซ่อมพร้อมภาพถ่าย</li>
+            <li>ช่างตรวจเช็กและส่งใบเสนอราคาให้อนุมัติผ่าน LINE</li>
+            <li>อัปเดตสถานะทุกครั้งที่เปลี่ยนขั้นตอน</li>
+            <li>แจ้งเตือนเมื่อพร้อมรับเครื่องคืน</li>
+          </ol>
+        </section>
+      </main>
+
+      <!-- ===== Bottom Navigation ===== -->
+      <nav class="tabbar" aria-label="เมนูหลัก">
+        <a class="tab" href="index.html" data-nav="home">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 10.5 12 3.5l8 7" />
+            <path d="M6.5 9.5V20h11V9.5" />
+            <path d="M10.5 20v-4.5h3V20" />
+          </svg>
+          <span>หน้าแรก</span>
+        </a>
+        <a class="tab" href="devices.html" data-nav="devices">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z" />
+            <path d="M3.5 8 12 12.5 20.5 8M12 12.5v8" />
+          </svg>
+          <span>ยืมอุปกรณ์</span>
+        </a>
+        <button class="tab" type="button" data-help aria-haspopup="dialog">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.6 9.3a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1 1-1.1 1.8v.3" />
+            <path d="M12 17.3h.01" />
+          </svg>
+          <span>ช่วยเหลือ</span>
+        </button>
+      </nav>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/track.js"></script>
+  </body>
+</html>

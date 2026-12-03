@@ -1,0 +1,273 @@
+/* ==========================================================================
+   responsive.css - Responsive SaaS Layout
+   Mobile First (<768px), Tablet (768px-1024px), Desktop (>1024px)
+   ========================================================================== */
+
+/* ==========================================================================
+   Header Mobile Responsive Rules (320px, 375px, 390px, 426px)
+   [ LOGO REPAIR TRACKER ] [ LINE Alert ] [ เข้าสู่ระบบ ]
+   All inline flex row, zero wrapping, zero collision, zero horizontal scroll
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: 0 10px;
+    height: 60px;
+  }
+
+  .header-brand {
+    font-size: 0.98rem;
+    gap: 7px;
+  }
+
+  .header-brand-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .header-brand-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .header-right {
+    gap: 6px;
+  }
+
+  .line-connect-pill {
+    padding: 5px 9px;
+    font-size: 0.73rem;
+    gap: 4px;
+  }
+
+  .user-status-pill {
+    padding: 5px 10px;
+    font-size: 0.73rem;
+    gap: 4px;
+  }
+
+  /* Headings maintain solid font size on Mobile (ห้ามทำให้หัวข้อเล็กลงเมื่อเข้าสู่ Mobile) */
+  .page-heading,
+  .search-hero-title-row h2 {
+    font-size: 1.55rem; /* ~25px */
+  }
+
+  .section-title,
+  .card-title {
+    font-size: 1.15rem; /* ~18.5px */
+  }
+
+  .search-action-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 390px) {
+  .app-header {
+    padding: 0 8px;
+  }
+
+  .header-brand {
+    font-size: 0.94rem;
+    gap: 6px;
+  }
+
+  .header-brand-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .header-right {
+    gap: 5px;
+  }
+
+  .line-connect-pill {
+    padding: 5px 8px;
+    font-size: 0.71rem;
+    gap: 3px;
+  }
+
+  .user-status-pill {
+    padding: 5px 9px;
+    font-size: 0.71rem;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 375px) {
+  .app-header {
+    padding: 0 7px;
+  }
+
+  .header-brand {
+    font-size: 0.90rem;
+    gap: 5px;
+  }
+
+  .header-brand-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .header-right {
+    gap: 4px;
+  }
+
+  .line-connect-pill {
+    padding: 4px 7px;
+    font-size: 0.69rem;
+    gap: 3px;
+  }
+
+  .user-status-pill {
+    padding: 4px 8px;
+    font-size: 0.69rem;
+    gap: 3px;
+  }
+}
+
+/* Smallest mobile viewport (320px) */
+@media (max-width: 330px) {
+  .app-header {
+    padding: 0 5px;
+  }
+
+  .header-brand span {
+    font-size: 0.82rem;
+  }
+
+  .header-brand-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .header-right {
+    gap: 4px;
+  }
+
+  .line-connect-pill {
+    padding: 4px 6px;
+    font-size: 0.66rem;
+  }
+
+  .user-status-pill {
+    padding: 4px 6px;
+    font-size: 0.66rem;
+  }
+}
+
+/* Tablet Layout (>= 768px) */
+@media (min-width: 768px) {
+  /* 2-Column Split Layout for Repair Detail Screen */
+  .detail-grid-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  /* 2-Column Split Layout for Technician Workspace Screen */
+  .tech-grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  /* Metric Cards Grid (4 columns) */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+}
+
+/* Mobile Metrics Grid (<768px) */
+@media (max-width: 767px) {
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  /* Ensure detail and tech screens stack vertically on mobile */
+  .detail-grid-layout,
+  .tech-grid-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+
+/* Modern Metric Statistic Card */
+.stat-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  padding: 18px 16px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: #BFDBFE;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-cta);
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-top: 4px;
+  font-family: var(--font-mono);
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Print Stylesheet */
+@media print {
+  .simulation-banner,
+  .app-header,
+  .bottom-nav,
+  .role-switch-bar,
+  .btn,
+  .quick-chips-saas {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF;
+    color: #000000;
+  }
+
+  .app-container {
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+  }
+
+  .screen-view {
+    display: block !important;
+  }
+}

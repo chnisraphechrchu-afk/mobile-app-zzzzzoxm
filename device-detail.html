@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2563eb" />
+    <title>รายละเอียดอุปกรณ์ | Repair Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body data-page="device-detail">
+    <div class="app">
+      <p class="proto-bar">
+        โหมดต้นแบบ · ข้อมูลจำลองทั้งหมด ยังไม่เชื่อมต่อฐานข้อมูล
+      </p>
+
+      <header class="app-header">
+        <a class="icon-btn" href="devices.html" aria-label="ย้อนกลับรายการอุปกรณ์">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </a>
+        <h1 class="header-title">รายละเอียดอุปกรณ์</h1>
+        <span class="header-spacer" aria-hidden="true"></span>
+      </header>
+
+      <main class="page" id="device-root" aria-live="polite">
+        <!-- เนื้อหาสร้างด้วย JavaScript -->
+      </main>
+
+      <!-- ===== แถบปุ่มลอย (แสดงเฉพาะเมื่อเลือกอุปกรณ์ได้) ===== -->
+      <div class="action-bar" id="action-root" hidden></div>
+
+      <nav class="tabbar" aria-label="เมนูหลัก">
+        <a class="tab" href="index.html" data-nav="home">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 10.5 12 3.5l8 7" />
+            <path d="M6.5 9.5V20h11V9.5" />
+            <path d="M10.5 20v-4.5h3V20" />
+          </svg>
+          <span>หน้าแรก</span>
+        </a>
+        <a class="tab" href="devices.html" data-nav="devices">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z" />
+            <path d="M3.5 8 12 12.5 20.5 8M12 12.5v8" />
+          </svg>
+          <span>ยืมอุปกรณ์</span>
+        </a>
+        <button class="tab" type="button" data-help aria-haspopup="dialog">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.6 9.3a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1 1-1.1 1.8v.3" />
+            <path d="M12 17.3h.01" />
+          </svg>
+          <span>ช่วยเหลือ</span>
+        </button>
+      </nav>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/device-detail.js"></script>
+  </body>
+</html>

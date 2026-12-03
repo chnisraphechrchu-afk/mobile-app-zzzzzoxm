@@ -1,0 +1,30 @@
+# Archive & backup files
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor / IDE directories
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs, temporary & backup files
+*.log
+*.tmp
+*.bak
+
+# Environment variables & secrets
+.env
+.env.*
+
+# Dependencies (if added in the future)
+node_modules/
+vendor/
