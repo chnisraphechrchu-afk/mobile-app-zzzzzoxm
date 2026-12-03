@@ -1,127 +1,136 @@
-# Modern UX/UI Redesign – Repair Tracker System
-## ระบบติดตามงานซ่อมคอมพิวเตอร์ • Modern SaaS Web Application (Blue Theme)
+# Repair Tracker System — ระบบติดตามงานซ่อมคอมพิวเตอร์และยืมอุปกรณ์สำรอง
 
-ระบบติดตามงานซ่อมคอมพิวเตอร์ที่ได้รับการออกแบบและพัฒนา UX/UI ใหม่ในสไตล์ **Modern SaaS Web Application & Dashboard** โดยเน้นการแก้ปัญหาการแสดงผลบนอุปกรณ์เคลื่อนที่ (Mobile-First Responsive Design) ปรับปรุงลำดับเมนู นำเสนอโทนสี Blue Gradient ที่มีมิติ และจัดโครงสร้างตามภาพ Wireframe และข้อกำหนดอย่างครบถ้วน
+เว็บแอปพลิเคชันสำหรับติดตามสถานะงานซ่อมคอมพิวเตอร์ อนุมัติใบเสนอราคา และจัดการการยืมอุปกรณ์สำรองระหว่างรอซ่อม ออกแบบตามแนวคิด **Mobile-First Responsive Design** และรองรับการแสดงผลแบบ **SaaS Dashboard** บนหน้าจอเดสก์ท็อป
 
----
-
-## 1. การแก้ไข Responsive Design & Layout (Mobile-First)
-
-- **Mobile First Design:** บนหน้าจอมือถือ (ความกว้าง < 768px) หน้าเว็บจะขยายกว้างเต็ม 100% ของหน้าจอ ไม่มีขอบว่างด้านข้างที่ไม่จำเป็น จัดเรียงเนื้อหาเป็นแนวตั้ง อ่านง่าย ปุ่มและ Card ขนาดพอเหมาะกับนิ้วสัมผัส
-- **No Horizontal Scroll:** ป้องกันปัญหาการเลื่อนหน้าจอไปทางซ้าย-ขวา (`overflow-x: hidden`) ทั้งโครงสร้าง
-- **Desktop SaaS Dashboard:** บนจอคอมพิวเตอร์/แล็ปท็อป ขยายออกเป็น Dashboard ระดับมืออาชีพ กว้างสูงสุด 1240px จัดวางเนื้อหาแบบ 2 คอลัมน์ (Split Layout) สวยงาม เต็มประสิทธิภาพ ไม่บีบเป็นแท่งโทรศัพท์แคบๆ
-- **Adaptive Navigation:** 
-  - Desktop: แสดง Header Navigation Bar ด้านบนสุด พร้อมปุ่มสลับบทบาทชัดเจน
-  - Mobile: แสดง Secondary Navigation Bar ด้านบน และ Bottom Navigation Bar ด้านล่างที่กดง่าย ไม่บังเนื้อหา
+> ⚠️ **หมายเหตุสำคัญ (Prototype Mode)**  
+> โปรเจคนี้ยัง **ไม่มีการเชื่อมต่อฐานข้อมูล (No Database)** ข้อมูลงานซ่อมและอุปกรณ์ทั้งหมดเป็นข้อมูลจำลอง (Mock Data / PHP Array / `localStorage`) สำหรับสาธิตการทำงานของ UI/UX, Form Validation และการประมวลผลฝั่ง PHP เบื้องต้น
 
 ---
 
-## 2. ลำดับเมนู Navigation ใหม่ (Strict Order)
+## ภาพรวมสถาปัตยกรรมภายในโปรเจค
 
-จัดลำดับเมนูให้ตรงตามมาตรฐานและข้อกำหนด โดยย้ายเมนูเข้าสู่ระบบไปอยู่ลำดับสุดท้ายเสมอ:
-1. 👤 **ลูกค้า (Public):** หน้าติดตามสถานะและตรวจสอบรายละเอียดงานซ่อม
-2. 🔧 **ช่างซ่อม (Staff):** หน้าจัดการงานซ่อม อัปเดตสถานะ คิดราคาอะไหล่
-3. 📊 **แดชบอร์ดและรายงาน (Dashboard & Reports):** หน้าภาพรวมสถิติ ตัวชี้วัด และรายการงานทั้งหมด
-4. 🔐 **เข้าสู่ระบบ (Login):** เมนูสำหรับเจ้าหน้าที่ช่างและผู้ดูแลระบบ (อยู่ลำดับสุดท้ายเสมอ)
+ภายในโฟลเดอร์นี้ประกอบด้วยงานพัฒนา 2 ส่วนที่ทำงานร่วมกันได้บน XAMPP:
 
----
+1. **เวอร์ชัน PHP + Modern SaaS Dashboard (`index.php`, `equipment.php`, `process.php`)**
+   - หน้าหลักแบบ SPA สลับบทบาทผู้ใช้ (ลูกค้า / ช่างซ่อม / แดชบอร์ด / เข้าสู่ระบบ)
+   - รองรับการเปิดใบรับซ่อมผ่าน HTTP `POST` พร้อม Server-side Validation (`process.php`)
+   - มีหน้าค้นหารายการอุปกรณ์สำรองจาก **PHP Array** ผ่าน HTTP `GET` (`equipment.php`) แบบ Partial Search (พิมพ์บางคำก็ค้นเจอ) โดยไม่ใช้ฐานข้อมูล
 
-## 3. Design Concept & Color Palette (Blue Gradient Theme)
-
-- **Palette การไล่เฉดสี (Gradients & Accents):**
-  - Primary Blue: `#2563EB`
-  - Secondary Blue: `#3B82F6`
-  - Deep Blue: `#1E3A8A`
-  - Sky Blue: `#38BDF8`
-  - Cyan Accent: `#06B6D4`
-  - Light Blue: `#DBEAFE`
-  - Background: `#F1F5F9`
-  - White Surface: `#FFFFFF`
-  - Success: `#22C55E` | Warning: `#F59E0B` | Error: `#EF4444`
-- **ลูกเล่นการใช้สี Gradient:**
-  - ปุ่ม Action หลักใช้ Gradient ไล่จากน้ำเงินเข้ม `#1E3A8A` สู่ `#2563EB` และ `#3B82F6` พร้อมเงา Blue Glow ละมุน
-  - Header ใช้ Dark Blue Gradient สไตล์ Modern Enterprise
-  - มีแถบสถานะ Progress Bar ไล่เฉดสีจากฟ้า Cyan สู่ Royal Blue
-  - Card สีขาวสะอาดตา เสริมด้วย Soft Shadow สีน้ำเงินจางๆ (`rgba(37, 99, 235, 0.08)`) และมุมโค้งมน 18–22px สไตล์โมเดิร์น
-
+2. **เวอร์ชัน Static Frontend Prototype (`index.html`, `devices.html`, `device-detail.html`, `borrow.html`)**
+   - พัฒนาด้วย HTML5 + CSS3 + Vanilla JavaScript ล้วน (`assets/`)
+   - โฟลว์ลูกค้าครบตั้งแต่ค้นหาสถานะ 6 ขั้นตอน → ดูอุปกรณ์สำรอง 9 รายการ → ดูรายละเอียด → กรอกฟอร์มขอยืมพร้อมวาดลายเซ็นบน Canvas และตรวจสอบความยินยอม PDPA
 
 ---
 
-## 2. หน้าจอหลักที่ได้รับการออกแบบใหม่ (Screen Details)
+## ความสามารถหลักของระบบ
 
-### Screen 1: Customer – Track Status (หน้าติดตามสถานะสำหรับลูกค้า)
-- **ช่องค้นหา Tracking ID & เบอร์โทร:** ดีไซน์สไตล์ SaaS Input มี Focus Glow สีฟ้า
-- **ปุ่ม Action:** ปุ่มคู่ `[ สแกน QR Code ]` (Outline Blue) และ `[ ค้นหา ]` (Solid Blue Gradient)
-- **Quick Test Chips:** แตะรหัสตัวอย่างเพื่อทดสอบทันที
-- **Skeleton Shimmer Loading:** แอนิเมชันจำลองขณะกำลังประมวลผลการค้นหา
-- **การ์ดผลการค้นหาล่าสุด:**
-  - ภาพถ่ายอุปกรณ์ (แล็ปท็อป) คมชัด
-  - หมายเลข Tracking ID และรุ่นอุปกรณ์
-  - **Color-coded Status Badge:** มีจุดไฟสถานะ (Status Dot)
-  - **Animated Progress Bar:** แถบเกจวัดความคืบหน้ารวมของงานซ่อม (เช่น 60% เมื่อรออะไหล่, 80% เมื่อกำลังซ่อม, 100% เมื่อเสร็จสิ้น)
-  - ลิงก์ `ดูรายละเอียดเพิ่มเติม >` ที่มี Micro-interaction เลื่อนตามเมาส์
+### 1. สำหรับลูกค้า (Public / Customer)
+- **ติดตามสถานะงานซ่อม (6 ขั้นตอน):** รับเรื่องส่งซ่อม → ตรวจเช็กอาการ → รออะไหล่ / อนุมัติราคา → กำลังซ่อม → ซ่อมเสร็จสิ้น → รับเครื่องแล้ว
+- **ค้นหาได้ทั้ง Tracking ID และเบอร์โทรศัพท์:** พร้อมปกปิดข้อมูลเบอร์โทรบางส่วนและข้อความแจ้งสิทธิ์ตามแนวทาง PDPA
+- **ใบเสนอราคา (Quotation):** แสดงรายการค่าอะไหล่/ค่าบริการ และปุ่มจำลองการอนุมัติหรือปฏิเสธการซ่อม
+- **ยืมอุปกรณ์สำรองระหว่างซ่อม:** ดูสถานะพร้อมให้ยืม / ถูกยืม / ซ่อมบำรุง, ค่ามัดจำ, ระยะเวลายืมสูงสุด, กรอกฟอร์มพร้อม Validation และลงนามบน Canvas
 
-### Screen 2: Customer – Repair Detail (หน้าแสดงรายละเอียดงานซ่อม)
-- **SaaS Blue Header:** แถบสีน้ำเงินไล่เฉด `< หลัง  รายละเอียดงานซ่อม` พร้อมปุ่มย้อนกลับแบบ Frosted Glass
-- **Summary Bar:** สรุปหมายเลขซ่อม `REP-2026-0891` และวันที่รับเครื่อง
-- **3 Photos Strip Preview:** รูปถ่ายสภาพเครื่องก่อนซ่อมและการตรวจเช็ก พร้อมปุ่มเปิดดูรูปทั้งหมด (Lightbox Modal)
-- **ขั้นตอนการดำเนินงาน (Timeline Stepper):** 
-  - สเต็ปที่เสร็จแล้วแสดงเครื่องหมายถูกสีเขียว (✓)
-  - สเต็ปที่กำลังดำเนินการแสดงจุดสีอำพันกระพริบ (Pulsing Halo) พร้อมกรอบไฮไลต์
-- **สรุปการประเมินราคา (Quotation Card):**
-  - แจกแจงรายการอะไหล่ ค่าบริการ ยอดรวม
-  - ปุ่ม `[ ✓ อนุมัติการซ่อม & อะไหล่ ]` (เปิด Modal ยืนยันก่อนบันทึก)
-  - ปุ่ม `[ ปฏิเสธการซ่อม ]` (เปิด Modal ยืนยันเหตุผลการปฏิเสธ)
-- **สิทธิ์การยืมอุปกรณ์สำรอง (Loan):**
-  - กล่องสิทธิ์ยืมอุปกรณ์ (เช่น Adapter 96W) พร้อมปุ่มเปิดหน้าต่าง **Canvas ลงลายมือชื่อดิจิทัล**
-
-### Screen 3: Technician – Job Update (หน้าจัดการงานซ่อมสำหรับช่าง)
-- **Deep Navy Header:** `< จัดการงานซ่อม #REP-0891`
-- **Customer Info Card:** ข้อมูลลูกค้า, อุปกรณ์, และอาการเสีย พร้อมไอคอนกำกับ
-- **Status Update Dropdown:** ดรอปดาวน์เปลี่ยนสถานะพร้อมพรีวิวสี
-- **Spare Parts & Cost Manager:** ตารางจัดการรายการอะไหล่และค่าแรง คำนวณราคารวมอัตโนมัติ Real-time
-- **Repair Photos & Notes:** ปุ่ม `[ 📷 ถ่ายรูปเพิ่ม ]` และ `[ 📁 แนบไฟล์ ]` พร้อมช่องบันทึกช่าง
-- **Loan Equipment Management:** กล่องสถานะการยืม พร้อมปุ่ม `บันทึกรับคืนอุปกรณ์`
-- **Primary CTA:** ปุ่ม `[ บันทึกและส่งแจ้งเตือนลูกค้า ]` พร้อมเปิดพรีวิวข้อความ **LINE Official Account / SMS**
+### 2. สำหรับช่างซ่อมและผู้ดูแลระบบ (Staff / Admin — ใน `index.php`)
+- **สลับบทบาทผู้ใช้งาน:** หน้าลูกค้า, หน้าช่างซ่อมอัปเดตสถานะ, แดชบอร์ดสรุปภาพรวม และหน้าจำลองเข้าสู่ระบบ
+- **เปิดใบรับซ่อมใหม่ (`process.php`):** ตรวจสอบชื่อ, เบอร์มือถือไทย (10 หลักขึ้นต้น `06`, `08`, `09`), รุ่นอุปกรณ์, อาการเสีย และป้องกัน XSS ด้วย `htmlspecialchars()`
+- **ค้นหาอุปกรณ์สำรองฝั่งเซิร์ฟเวอร์ (`equipment.php`):** ค้นหาแบบไม่จำกัดตัวพิมพ์เล็ก-ใหญ่ (`mb_stripos`), รองรับคำค้นภาษาไทย/อังกฤษหลายคำ, กรองตามสถานะ และไฮไลต์คำที่พบ
 
 ---
 
-## 3. Animation & Micro-interactions
+## โครงสร้างไฟล์โปรเจค
 
-1. **Slide Up Fade-In:** คอนเทนต์ทุกหน้าจอปรากฏขึ้นด้วยการเลื่อนขึ้นเบาๆ อย่างลื่นไหล (`@keyframes slideUpFade`)
-2. **Skeleton Loading:** แสดงเอฟเฟกต์ Shimmer Gradient ขณะทำการค้นหารหัสงานซ่อม
-3. **Animated Progress Bar:** แถบความคืบหน้าเคลื่อนที่ด้วย Cubic-Bezier Curve อย่างนุ่มนวล
-4. **Pulsing Halo Animation:** วงแหวนสถานะของขั้นตอนที่กำลังทำงานกระพริบเป็นจังหวะนุ่มนวล
-5. **Interactive Confirmation Modals:**
-   - Dialog ยืนยันการอนุมัติใบเสนอราคา (แสดงยอดรวมและเตือนขั้นตอนต่อไป)
-   - Dialog ยืนยันการปฏิเสธการซ่อม (มีช่องให้ระบุเหตุผลเพิ่มเติม)
-6. **Toast Feedback:** กล่องแจ้งเตือนสีเข้มสไตล์ Modern SaaS เลื่อนขึ้นมาจากด้านล่างพร้อมระบุสถานะและเตือนว่าเป็นโหมดจำลอง (Frontend Demo)
-
----
-
-## 4. โครงสร้างไฟล์ Frontend
-
-```
-c:\ชนิสรา mobileapp20\
-├── index.html            # โครงสร้างหน้าเว็บหลัก (Modern SaaS Dashboard SPA)
-├── css/
-│   ├── main.css          # Design Tokens (Blue Theme), SaaS Header, Base Layout
-│   ├── components.css    # SaaS Cards, Badges, Progress Bar, Skeleton, Stepper, Modals, Toasts
-│   └── responsive.css    # Responsive Breakpoints (Mobile, Tablet, Desktop 2-Column Split)
-├── js/
-│   ├── mock-data.js      # Mock Database & LocalStorage Persistence
-│   ├── validation.js     # Form Validation Engine (Thai Phone, Required Fields)
-│   └── app.js            # Controller: Progress Bar Logic, Skeleton, Modals, State Management
+```text
+ชนิสรา mobileapp20/
+├── index.php                     # หน้าหลัก Modern SaaS Dashboard (SPA + PHP entry)
+├── process.php                   # ตัวรับฟอร์มเปิดใบรับซ่อม (POST + Server-side Validation)
+├── equipment.php                 # หน้าค้นหาอุปกรณ์สำรองจาก PHP Array (?q=...&status=...)
+├── data/
+│   └── loan_inventory.php        # ข้อมูลอุปกรณ์สำรอง 11 รายการ (PHP Array)
+├── includes/
+│   └── search_functions.php      # ฟังก์ชันค้นหา, ตัดคำ, ไฮไลต์คำ และสร้าง URL
+├── css/                          # สไตล์สำหรับเวอร์ชัน PHP SaaS
+│   ├── main.css
+│   ├── components.css
+│   ├── responsive.css
+│   └── search-page.css
+├── js/                           # สคริปต์สำหรับเวอร์ชัน PHP SaaS
+│   ├── app.js
+│   ├── mock-data.js
+│   └── validation.js
+│
+├── index.html                    # [Static Prototype] หน้าแรก + ติดตามสถานะงานซ่อม
+├── devices.html                  # [Static Prototype] รายการอุปกรณ์สำรองให้ยืม
+├── device-detail.html            # [Static Prototype] รายละเอียดอุปกรณ์ (?id=...)
+├── borrow.html                   # [Static Prototype] ฟอร์มขอยืมอุปกรณ์ + ลายเซ็น Canvas
+├── serve.ps1                     # Static HTTP Server สำหรับทดสอบบน Windows (พอร์ต 8787)
+├── assets/                       # CSS/JS สำหรับ Static Prototype
+│   ├── css/styles.css
+│   └── js/
+│       ├── data.js               # ข้อมูลจำลองงานซ่อม 3 งาน และอุปกรณ์ 9 รายการ
+│       ├── app.js
+│       ├── track.js
+│       ├── devices.js
+│       ├── device-detail.js
+│       └── borrow.js
+│
+├── docs/                         # เอกสาร Requirement และ Design ต้นฉบับ
+│   ├── DESIGN.md (1).md
+│   └── ชนิสรา Requirements.md (1).md
+├── Report-1.md                   # รายงานสรุปการพัฒนาหน้าค้นหา PHP Array
 └── README.md
 ```
 
 ---
 
-## 5. วิธีเปิดทดสอบบน Browser
+## วิธีเปิดใช้งานและทดสอบ
 
-1. เปิดไฟล์ [index.html](file:///c:/ชนิสรา%20mobileapp20/index.html) ด้วยเว็บเบราว์เซอร์ (Google Chrome, Microsoft Edge, Firefox, Safari)
-2. คลิกปุ่ม **"📱 โหมดมือถือ / 💻 เต็มจอ"** บนแถบด้านบนสุด เพื่อสลับระหว่างมุมมองโทรศัพท์มือถือ หรือมุมมอง SaaS Dashboard เต็มหน้าจอคอมพิวเตอร์
-3. **ทดสอบค้นหา & Progress Bar:** กดรหัสตัวอย่าง `REP-2026-0891` หรือ `REP-2026-0892` สังเกต Skeleton Loading และแถบ Progress Bar
-4. **ทดสอบ Confirmation Dialogs:** ในหน้ารายละเอียด ให้คลิกปุ่ม `อนุมัติการซ่อม & อะไหล่` หรือ `ปฏิเสธการซ่อม` เพื่อดูหน้าต่าง Dialog ยืนยัน
-#   m o b i l e - a p p - z z z z z o x m  
- 
+### วิธีที่ 1: รันเวอร์ชัน PHP ผ่าน XAMPP (แนะนำสำหรับ `index.php`, `equipment.php`, `process.php`)
+1. เปิด **XAMPP Control Panel** แล้วกด Start **Apache**
+2. วางโฟลเดอร์โปรเจคไว้ใน `C:\xampp\htdocs\`
+3. เปิดเบราว์เซอร์ไปที่:
+   - หน้าหลัก SaaS Dashboard: `http://localhost/ชนิสรา%20mobileapp20/index.php`
+   - หน้าค้นหาอุปกรณ์ (PHP Array): `http://localhost/ชนิสรา%20mobileapp20/equipment.php`
+
+### วิธีที่ 2: รันเวอร์ชัน Static Prototype (`index.html`)
+- **เปิดไฟล์โดยตรง:** ดับเบิลคลิกไฟล์ `index.html` (ใช้ข้อมูลจาก `assets/js/data.js` โดยไม่ต้องมีเซิร์ฟเวอร์)
+- **หรือรันผ่าน PowerShell Local Server:**
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\serve.ps1
+  ```
+  จากนั้นเปิดเบราว์เซอร์ไปที่ `http://localhost:8787`
+
+### การทดสอบมุมมองมือถือ (Mobile-First)
+1. กด `F12` เพื่อเปิด Developer Tools แล้วกด `Ctrl + Shift + M`
+2. ทดลองเลือกขนาดหน้าจอ **iPhone SE (375×667)** หรือ **Galaxy S20 (360×800)**
+3. ตรวจสอบว่าไม่มี Scrollbar แนวนอน และเมนูนำทางแสดงผลครบถ้วน
+
+---
+
+## ข้อมูลตัวอย่างสำหรับทดสอบ
+
+### ตัวอย่างรหัสติดตามงานซ่อม (Static Prototype — `assets/js/data.js`)
+| Tracking ID | เบอร์โทรศัพท์ | อุปกรณ์ | สถานะปัจจุบัน |
+|---|---|---|---|
+| `REP-2026-0891` | `0812345678` | MacBook Pro 16" (2021) | กำลังตรวจเช็ก |
+| `REP-2026-0902` | `0898887766` | ASUS ROG Strix G15 | รออะไหล่ |
+| `REP-2026-0863` | `0821112233` | จอภาพ Dell P2422H 24" | ซ่อมเสร็จสิ้น |
+
+### ตัวอย่างคำค้นหาอุปกรณ์ใน `equipment.php`
+- พิมพ์คำสั้น ๆ เช่น `โน้ตบุ๊ก`, `Adapter`, `Dell`, `USB-C`, `เมาส์` หรือ `iPad`
+- ทดลองตัวกรองสถานะ: **ทั้งหมด** / **พร้อมให้ยืม** / **ไม่ว่าง / ซ่อมบำรุง**
+
+---
+
+## ข้อจำกัดของระบบในเวอร์ชันปัจจุบัน
+
+- **ไม่มีฐานข้อมูล (MySQL):** การอัปเดตสถานะหรือเปิดใบรับซ่อมในหน้าเว็บเป็นการจำลองผลลัพธ์ชั่วคราว (Session / `localStorage`) ไม่ได้บันทึกลงฐานข้อมูลถาวร
+- **สแกน QR Code และแจ้งเตือน LINE OA:** เป็นโหมดจำลอง UI สำหรับสาธิต Flow การใช้งาน
+- **ลายเซ็นดิจิทัล (`borrow.html`):** วาดบน HTML5 Canvas และตรวจสอบว่ามีการลงนามจริง แต่ยังไม่มี Backend สำหรับเก็บรูปภาพ
+
+---
+
+## เอกสารประกอบในโปรเจค
+
+- ข้อกำหนดระบบ: [docs/ชนิสรา Requirements.md (1).md](docs/ชนิสรา%20Requirements.md%20(1).md)
+- เอกสารออกแบบ UI/UX และ Wireframe: [docs/DESIGN.md (1).md](docs/DESIGN.md%20(1).md)
+- รายงานการพัฒนาระบบค้นหา PHP Array: [Report-1.md](Report-1.md)
